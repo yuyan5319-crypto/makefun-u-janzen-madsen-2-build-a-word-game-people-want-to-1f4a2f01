@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rung Runner — a word-ladder race</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="app" aria-label="Rung Runner: climb a word ladder one letter at a time">
+  <header id="topbar">
+    <div class="brand"><span class="brand-mark">Aa</span> RUNG RUNNER</div>
+    <div class="rounds" id="roundDots" aria-label="Round"></div>
+    <div class="scores">
+      <span class="score-box">SCORE <b id="score">0</b></span>
+      <span class="score-box dim">BEST <b id="best">0</b></span>
+    </div>
+  </header>
+  <div id="timerWrap" aria-label="Time left in this round">
+    <div id="timerBar"></div><span id="timerText">90s</span>
+  </div>
+
+  <main id="board">
+    <section id="ladderCol" aria-label="The ladder">
+      <h2>The ladder</h2>
+      <div id="ladder"></div>
+      <p class="ladder-note" id="parNote"></p>
+    </section>
+
+    <section id="playCol">
+      <div id="goalLine">
+        <div class="goal"><span class="goal-label">FROM</span><span class="goal-word" id="fromWord">····</span></div>
+        <div class="goal-arrow" aria-hidden="true">→</div>
+        <div class="goal"><span class="goal-label">TO</span><span class="goal-word" id="toWord">····</span></div>
+      </div>
+
+      <div id="currentLine" aria-label="Word you are standing on">
+        <span class="current-label">YOU ARE ON</span>
+        <div id="currentTiles" class="tiles"></div>
+      </div>
+
+      <div id="typedLine" aria-label="Your next word">
+        <div id="typedTiles" class="tiles"></div>
+        <div id="typedHint">type a word, then Enter</div>
+      </div>
+
+      <p id="message" role="status" aria-live="polite"></p>
+
+      <div id="actions">
+        <button id="hintBtn" type="button">Hint −15 pts</button>
+        <button id="leapBtn" type="button">Leap ×1</button>
+      </div>
+
+      <div id="keyboard" aria-label="On-screen keyboard"></div>
+      <p class="keys-help">Keyboard: type letters · Enter to climb · Backspace to erase · H hint · L leap</p>
+    </section>
+
+    <aside id="sideCol">
+      <h2>How to climb</h2>
+      <ol class="rules">
+        <li>Change <b>exactly one letter</b> to make a new real word.</li>
+        <li>Each new word is a rung. Reach the <b>target word</b> before time runs out.</li>
+        <li>Climb in as few steps as you can — <b>par</b> is the shortest climb. Match par for a bonus.</li>
+        <li>Three wrong words end the round. A <b>leap</b> lets you change two letters, once per round.</li>
+      </ol>
+      <div id="sideStats">
+        <div><span>Steps</span><b id="statSteps">0</b></div>
+        <div><span>Par</span><b id="statPar">–</b></div>
+        <div><span>Streak</span><b id="statStreak">0</b></div>
+        <div><span>Strikes</span><b id="statStrikes">○ ○ ○</b></div>
+      </div>
+      <p class="side-note">Five rounds. The ladder gets longer every round. Your best score is kept in this browser.</p>
+    </aside>
+  </main>
+
+  <div id="overlay" hidden>
+    <div id="panel" role="dialog" aria-modal="true"></div>
+  </div>
+  <p id="status" role="status" aria-live="polite" class="sr-only"></p>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
